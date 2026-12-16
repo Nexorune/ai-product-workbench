@@ -1,6 +1,6 @@
 -- Migration 004: Update builtin bun-launched ACP package pins.
 --
--- Keep these as exact versions rather than `latest` so one WorkbenchUi release
+-- Keep these as exact versions rather than `latest` so one AionUi release
 -- remains reproducible across installs and restarts.
 
 -- Claude Code (2d23ff1c)

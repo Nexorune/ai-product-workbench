@@ -5,7 +5,7 @@ PRAGMA foreign_keys = OFF;
 CREATE TABLE users_new (
     id                 TEXT PRIMARY KEY NOT NULL,
     user_type          TEXT NOT NULL DEFAULT 'local'
-                           CHECK(user_type IN ('local', 'workbenchpro')),
+                           CHECK(user_type IN ('local', 'aionpro')),
     external_user_id   TEXT,
     username           TEXT,
     email              TEXT,
@@ -21,7 +21,7 @@ CREATE TABLE users_new (
     CHECK (
         (user_type = 'local' AND password_hash IS NOT NULL)
         OR
-        (user_type = 'workbenchpro')
+        (user_type = 'aionpro')
     ),
     CHECK (
         (external_user_id IS NULL)

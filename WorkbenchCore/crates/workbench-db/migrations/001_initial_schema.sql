@@ -1,4 +1,4 @@
--- Migration 001: Consolidated initial schema for workbench-backend
+-- Migration 001: Consolidated initial schema for aionui-backend
 --
 -- This is the baseline schema for databases copied from the legacy
 -- Electron-managed aionui.db (v26). It creates all tables, indexes,
@@ -343,7 +343,7 @@ VALUES
      unixepoch('now','subsec')*1000, unixepoch('now','subsec')*1000),
 
     -- Internal
-    ('632f31d2', '/api/assets/logos/brand/workbench.svg', 'Workbench CLI',
+    ('632f31d2', '/api/assets/logos/brand/aion.svg', 'Aion CLI',
      NULL, 'aionrs', 'internal', '{}',
      1, NULL, '[]', '[]',
      '[".aionrs/skills"]',

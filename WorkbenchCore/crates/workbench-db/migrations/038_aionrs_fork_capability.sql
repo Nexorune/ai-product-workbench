@@ -1,4 +1,4 @@
--- Constructed fork capability for the builtin aionrs agent (Workbench CLI).
+-- Constructed fork capability for the builtin aionrs agent (Aion CLI).
 --
 -- Same pattern as migration 036 (claude/codex): aionrs is the in-process SDK
 -- integration path, never performs an ACP handshake, so its
@@ -7,7 +7,7 @@
 --
 -- Capability shape, verified against the aionrs session store:
 --   * aionrs sessions are whole-file JSON state keyed by conversation id
---     (verified: workbench-ai-agent factory loads `SessionManager::load(<conversation_id>)`
+--     (verified: aionui-ai-agent factory loads `SessionManager::load(<conversation_id>)`
 --     from `<data_dir>/aionrs-sessions`); `SessionManager::fork_from` copies
 --     the parent session's history into a new session id, optionally cut at a
 --     turn anchor (`ForkBoundary::AtTurn`).

@@ -1,11 +1,11 @@
--- Migration 032: one-shot marker for the WorkbenchUi -> WorkbenchPro data adoption.
+-- Migration 032: one-shot marker for the AionUi -> AionPro data adoption.
 --
 -- The adoption window used to be a pure eligibility predicate ("exactly one
 -- external user, and it is the caller"), evaluated on EVERY provision call.
 -- That guards WHO may adopt (a second account can never inherit another
 -- user's data) but not HOW MANY TIMES: as long as the machine kept a single
 -- external account, every login re-swept whatever the local default user had
--- accumulated since — new WorkbenchUi conversations were repeatedly re-owned.
+-- accumulated since — new AionUi conversations were repeatedly re-owned.
 --
 -- These columns live on the `system_default_user` row and record that the
 -- one-time adoption has happened (by whom, when). The window predicate gains

@@ -21,7 +21,7 @@
 -- The cost of that was measured, spawn to `initialize` response: 81.0s on a
 -- cold npx cache and 10.0s warm, against 0.7s for the local binary. The cold
 -- figure is from a fast link and exceeded the 30s handshake budget outright,
--- which is the failure reported in iOfficeAI/WorkbenchUi#4009.
+-- which is the failure reported in iOfficeAI/AionUi#4009.
 --
 -- Written as an UPDATE rather than a re-seed on purpose: `agent_capabilities`
 -- and `auth_methods` hold what a live handshake learned on THIS install, and

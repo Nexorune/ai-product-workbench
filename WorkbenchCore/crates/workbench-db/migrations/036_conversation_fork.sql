@@ -31,7 +31,7 @@
 --    CLI ground truth, verified 2026-08-04:
 --      * codex 0.145.x app-server: `thread/fork {threadId, lastTurnId?}` —
 --        supports forking at an arbitrary turn, hence `"at_turn": true`
---        (an workbench extension key inside the fork object; the ACP RFD
+--        (an aionui extension key inside the fork object; the ACP RFD
 --        reserves the fork object for exactly this kind of extension).
 --      * claude 2.1.x: `--resume <sid> --fork-session` — HEAD fork only,
 --        hence an empty fork object.

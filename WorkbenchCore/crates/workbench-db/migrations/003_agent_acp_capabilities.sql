@@ -8,7 +8,7 @@
 -- render auth buttons / capability badges without requiring a round-trip.
 --
 -- Values are snake_case JSON matching the same contract enforced by
--- `normalize_keys_to_snake_case` (crates/workbench-common/src/case_convert.rs):
+-- `normalize_keys_to_snake_case` (crates/aionui-common/src/case_convert.rs):
 -- every object key is converted camelCase -> snake_case, except `_meta`
 -- whose inner keys are preserved verbatim as passthrough metadata.
 --
@@ -20,7 +20,7 @@
 -- (e.g. `/root/.local/bin/kimi`, `/usr/local/lib/.../copilot`) are rewritten
 -- to the bare command name so the stored JSON does not leak the probe host's
 -- install layout. Call sites that resolve the terminal login command must
--- already honour PATH lookup — see `resolve_command_path` in workbench-runtime.
+-- already honour PATH lookup — see `resolve_command_path` in aionui-runtime.
 --
 -- Agents not backfilled here (Snow, Cursor) have no known public install
 -- channel for a Linux environment. Their rows stay NULL until a user

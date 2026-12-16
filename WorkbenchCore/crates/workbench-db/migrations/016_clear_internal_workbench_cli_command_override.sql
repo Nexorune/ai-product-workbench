@@ -1,4 +1,4 @@
--- Internal Workbench CLI is hosted in-process and must not inherit self-repair
+-- Internal Aion CLI is hosted in-process and must not inherit self-repair
 -- executable overrides that are intended for external CLI rows.
 UPDATE agent_metadata
 SET command = NULL,

@@ -6,7 +6,7 @@
 --   - no FOREIGN KEY
 --   - no CHECK constraint
 -- Enum semantics live in SQL comments and are validated in the service
--- layer (workbench-project). Business identities are UUID v7 TEXT columns;
+-- layer (aionui-project). Business identities are UUID v7 TEXT columns;
 -- the INTEGER AUTOINCREMENT `id` is an internal-only surrogate key.
 ------------------------------------------------------------------------
 

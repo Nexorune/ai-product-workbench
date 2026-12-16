@@ -3,7 +3,7 @@
 -- Registry distribution:
 -- https://github.com/agentclientprotocol/registry/blob/main/pi-acp/agent.json
 -- Verified initialization against pi-acp 0.0.31 and Pi 0.80.7:
--- ~/workbench/protocols/samples/pi-acp/0.0.31/initialize-list.ndjson
+-- ~/aion/protocols/samples/pi-acp/0.0.31/initialize-list.ndjson
 -- Pi's lack of mcpServers support:
 -- https://github.com/svkozak/pi-acp/blob/v0.0.31/src/acp/agent.ts
 INSERT INTO agent_metadata

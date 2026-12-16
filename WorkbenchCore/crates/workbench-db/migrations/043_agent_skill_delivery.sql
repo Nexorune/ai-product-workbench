@@ -7,7 +7,7 @@
 -- (2) hard-fail a registry insert carrying a newer mode on an older DB --
 -- converting a degradable problem into an outage. Value validation lives in
 -- the application layer and is deliberately tolerant
--- (`workbench-api-types/src/skill_delivery.rs`): an unknown mode warns with the
+-- (`aionui-api-types/src/skill_delivery.rs`): an unknown mode warns with the
 -- actual value and falls back to `injected`.
 --
 -- Rows are addressed by `backend`, the label the runtime keys on, rather than
@@ -26,7 +26,7 @@ ALTER TABLE agent_metadata ADD COLUMN skill_delivery TEXT;
 --   * `claude --plugin-dir <root> plugin details` accepted the
 --     `.claude-plugin/plugin.json` + `skills/{name}/SKILL.md` layout and
 --     reported `Skills (1)`, including when the skill directory was a symlink.
---   * REPEATED `--add-dir` was probed as a matched pair under WorkbenchUi's actual
+--   * REPEATED `--add-dir` was probed as a matched pair under AionUi's actual
 --     default permission mode (`default` -- `claude_conn.rs` falls back to it
 --     when `config.mode` is empty, and `--allow-dangerously-skip-permissions`
 --     only makes bypass REACHABLE, it does not change the initial mode):
@@ -88,7 +88,7 @@ WHERE backend = 'codebuddy';
 -- Caveat worth knowing: that probe ran with `approvalPolicy: "never"`. Under
 -- the `on-request` default an out-of-cwd read may surface an approval request
 -- instead of being refused outright, which is the same "the user confirms"
--- behaviour claude has and which WorkbenchUi already renders a permission card for.
+-- behaviour claude has and which AionUi already renders a permission card for.
 UPDATE agent_metadata SET
     skill_delivery = '{"mode":"protocol","method":"skills/extraRoots/set"}',
     updated_at = CAST(strftime('%s','now') AS INTEGER) * 1000
