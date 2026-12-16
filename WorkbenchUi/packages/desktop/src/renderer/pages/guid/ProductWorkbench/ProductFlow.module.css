@@ -1,0 +1,659 @@
+.roles {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 16px;
+}
+/* The strip is now only the four cells: 执行设置 moved to the project footer,
+   because while it sat here it counted toward the row's optical centre and
+   pushed the cells ~80px right of the input box below. */
+@media (max-width: 720px) {
+  .roles {
+    flex-wrap: wrap;
+  }
+}
+.roleGroup {
+  /* Grid instead of flex: four labels of different lengths must produce four
+     equal cells, otherwise the row looks hand-placed rather than laid out. */
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  padding: 5px;
+  border-radius: 24px;
+  background: var(--color-guid-agent-bar, var(--color-fill-2));
+}
+.roleGroup :global(.arco-btn) {
+  border-radius: 22px;
+  font-size: 14px;
+  display: inline-flex;
+  justify-content: center;
+  width: 100%;
+  gap: 7px;
+  align-items: center;
+  color: var(--color-text-2);
+}
+.roleGroup .activeRole,
+.instantGroup .activeRole {
+  background: var(--color-bg-2);
+  color: var(--color-text-1);
+  box-shadow: 0 1px 3px var(--color-fill-3);
+}
+/* Same pill tray as .roleGroup, but agent names vary a lot in length ("Pi" vs
+   "DeepSeek Harness"), so these stay content-sized instead of equal cells. */
+.instantGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 24px;
+  background: var(--color-guid-agent-bar, var(--color-fill-2));
+}
+.instantGroup :global(.arco-btn) {
+  border-radius: 22px;
+  font-size: 14px;
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  color: var(--color-text-2);
+}
+.instantEmpty {
+  padding: 0 12px;
+  font-size: 13px;
+  line-height: 24px;
+  color: var(--color-text-3);
+}
+.projectFooter {
+  padding: 8px 18px 12px;
+  background: var(--color-bg-2);
+}
+.projectBar,
+.projectActions,
+.projectSecondaryActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.projectBar {
+  justify-content: space-between;
+  column-gap: 12px;
+  min-height: 32px;
+}
+.projectBar :global(.arco-btn) {
+  color: var(--color-text-2);
+  max-width: 100%;
+}
+.projectActions {
+  min-width: 0;
+}
+.projectSecondaryActions {
+  margin-inline-start: auto;
+  justify-content: flex-end;
+  max-width: 100%;
+}
+.projectActions :global(.arco-btn).projectAction {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent !important;
+  box-shadow: none;
+  font-size: 14px;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+.projectActions :global(.arco-btn).projectAction:hover:not(:disabled) {
+  border-color: var(--color-border-3);
+  color: var(--color-text-1);
+}
+.projectActions :global(.arco-btn).projectAction:focus-visible {
+  outline: 2px solid rgb(var(--primary-6));
+  outline-offset: 2px;
+}
+.projectBar :global(.arco-btn).researchAction {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.projectBar :global(.arco-btn).researchAction:not(:disabled) {
+  background: var(--color-primary-light-1);
+  color: rgb(var(--primary-6));
+}
+.projectHint {
+  /* 固定占一行高度：三个角色都渲染这一行，切换时页脚高度不变化。
+     首页是垂直居中的（`.guidContainer`），页脚高度一变整块内容就会上下跳。 */
+  min-height: 20px;
+  margin: 6px 0 0;
+  color: var(--color-text-3);
+  font-size: 13px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+.projectActions :global(.arco-btn) {
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.recentPath {
+  display: block;
+  max-width: min(480px, 75vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  color: var(--color-text-3);
+}
+.createForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.createForm :global(.arco-btn) {
+  height: auto;
+  min-height: 32px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+/* The folder that is about to be created, spelled out. It has to wrap rather
+   than ellipsize: the tail of the path is exactly the part that reveals an
+   accidental extra level. */
+.createForm .targetPath {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-text-3);
+}
+.createForm .targetPath code {
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--color-fill-2);
+  color: var(--color-text-1);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.createForm .createWarning {
+  color: rgb(var(--warning-6));
+  line-height: 1.5;
+}
+/* Preset chips sit inside .createForm, so they have to undo the form's
+   32px-tall, left-aligned button treatment — they are tags, not form buttons.
+   Selector is one level deeper than the rule above so it wins on specificity
+   rather than file order. */
+.createForm .presetRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.createForm .presetRow :global(.arco-btn) {
+  height: 22px;
+  min-height: 22px;
+  padding: 0 8px;
+  font-size: 12px;
+  line-height: 22px;
+  text-align: center;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.progressModal {
+  width: min(1040px, 94vw);
+  /* A tall dialog reaches into the native titlebar strip, and a drag region
+     swallows clicks there (the close control stopped responding). */
+  -webkit-app-region: no-drag;
+}
+.progressFrame {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.progressBody {
+  display: block;
+  width: 100%;
+  /* Back to the full 70vh reading window: capping it below the titlebar
+     squashed the dialog and pushed the fold's own controls out of view. */
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 4px 12px 16px 0;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-fill-4) transparent;
+}
+/* macOS hides overlay scrollbars until you scroll — which is the exact
+   "is there more below?" question a long document raises. Keep it visible. */
+.progressBody::-webkit-scrollbar {
+  width: 8px;
+}
+.progressBody::-webkit-scrollbar-thumb {
+  background: var(--color-fill-4);
+  border-radius: 4px;
+}
+.progressBody::-webkit-scrollbar-track {
+  background: transparent;
+}
+.progressSpin {
+  display: block;
+  width: 100%;
+}
+.progressBody p {
+  line-height: 1.65;
+}
+/* Section jumps stay outside the scroll area so they are reachable while
+   reading a long document. */
+.sectionNav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0 8px;
+}
+.sectionLink {
+  padding: 2px 10px;
+  border: 1px solid var(--color-border-2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text-2);
+  font-size: 12px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+.sectionLink:hover,
+.sectionLink:focus-visible {
+  border-color: var(--color-border-3);
+  color: var(--color-text-1);
+  outline: none;
+}
+.statusHeading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.statusHeading strong {
+  font-size: 18px;
+}
+.statusHeading :global(.arco-btn) {
+  margin-inline-start: auto;
+}
+.projectPath,
+.muted,
+.source {
+  color: var(--color-text-3);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.idea {
+  padding: 12px;
+  background: var(--color-fill-1);
+  border-radius: 10px;
+  white-space: pre-wrap;
+}
+.document {
+  border: 1px solid var(--color-border-2);
+  border-radius: 10px;
+  margin: 14px 0;
+  overflow: hidden;
+  background: var(--dialog-fill-0);
+}
+.document h4 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 12px;
+  background: var(--color-fill-1);
+}
+/* The reference row is a summary line first: name, status, how much detail is
+   behind it, and the disclosure control at the far end. */
+.expandToggle {
+  margin-inline-start: auto;
+}
+.listHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0 0;
+}
+.document small {
+  font-weight: normal;
+  color: var(--color-text-3);
+  margin-inline-start: 12px;
+}
+.documentSource {
+  padding: 14px 16px 16px;
+}
+.documentSource pre {
+  margin: 0;
+  /* No height cap here: the card folds as a whole (see .documentViewport),
+     so the source view and the reading view share one scroll model. */
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  line-height: 1.7;
+}
+/* Preview / source is a two-state switch, not a single action button: the
+   current view has to be readable at a glance (a lone "原文" label read as
+   "you are looking at the raw file"). */
+.documentMode {
+  display: inline-flex;
+  margin-inline-start: auto;
+  border: 1px solid var(--color-border-2);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--dialog-fill-0);
+}
+.documentModeBtn {
+  padding: 3px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-3);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.documentModeBtn + .documentModeBtn {
+  border-inline-start: 1px solid var(--color-border-2);
+}
+.documentModeBtn:hover {
+  color: var(--color-text-1);
+}
+.documentModeActive {
+  background: var(--color-fill-2);
+  color: var(--color-text-1);
+  font-weight: 500;
+}
+/* Readable view. Long documents fold to a 360px window; short ones render at
+   natural height with no toggle. Preview and source share the same fold so
+   switching modes never resizes the card. */
+.documentViewport {
+  position: relative;
+}
+.documentViewport[data-collapsed='true'] .documentReading,
+.documentViewport[data-collapsed='true'] .documentSource {
+  max-height: 360px;
+  overflow: hidden;
+}
+.documentReading {
+  padding: 12px 18px 16px;
+}
+/* Measure the line, not the modal: 720px keeps a Chinese line around 45–50
+   characters instead of the ~70 an unconstrained 1040px dialog produced. */
+.documentProse {
+  max-width: 720px;
+  font-size: 14px;
+  line-height: 1.75;
+}
+/* Only rendered while folded, so the cut never reads as lost text. */
+.documentFade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 88px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--dialog-fill-0) 78%);
+}
+.documentExpand {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  display: flex;
+  justify-content: center;
+}
+.documentFooter {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0 10px;
+  border-top: 1px solid var(--color-border-2);
+}
+.confirmRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+/* Adding another reference stops being the main task the moment results exist.
+   It lives at the end of the list so the results keep the first screen. */
+.addMore {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border-2);
+}
+.source {
+  display: block;
+  margin-top: 4px;
+}
+.evidence {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border-2);
+}
+.evidence strong,
+.evidence time {
+  margin-inline-end: 10px;
+}
+.evidence time {
+  display: block;
+  color: var(--color-text-3);
+  font-size: 12px;
+  margin-top: 6px;
+}
+.notice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  border: 1px solid var(--color-border-2);
+  background: var(--color-fill-1);
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.noticeActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.workflowSteps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.workflowSteps :global(.arco-btn) {
+  height: auto;
+  min-height: 32px;
+  white-space: normal;
+  text-align: start;
+}
+.workflowChecklist {
+  width: 100%;
+  margin: 12px 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.workflowChecklist th,
+.workflowChecklist td {
+  padding: 8px;
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--color-border-2);
+}
+.workflowChecklist th {
+  background: var(--color-fill-1);
+}
+.workflowFeedback {
+  margin: 12px 0;
+}
+.workflowFeedback label {
+  display: block;
+  margin-bottom: 8px;
+}
+.workflowScreenshot {
+  display: block;
+  max-width: 100%;
+  margin: 12px 0;
+}
+.workflowScreenshot img {
+  max-width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+}
+.researchDetail {
+  padding: 12px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.comparison {
+  overflow-x: auto;
+  max-height: 60vh;
+}
+.comparison table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.comparison th,
+.comparison td {
+  padding: 12px;
+  vertical-align: top;
+  text-align: start;
+  border: 1px solid var(--color-border-2);
+  min-width: 130px;
+  overflow-wrap: anywhere;
+}
+
+/* Arriving from the assistant library replaces the four stage buttons with the
+   one assistant that was picked. Same vertical slot as `.roles`, so the input
+   box below never moves between the two modes. */
+.assistantMode {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(620px, 100%);
+  margin: 18px auto 16px;
+  padding: 8px 8px 8px 12px;
+  border: 1px solid var(--color-border-2);
+  border-radius: 16px;
+  background: var(--color-bg-2);
+  box-shadow: 0 1px 3px var(--color-fill-2);
+}
+.assistantModeMain {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.assistantModeAvatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-fill-2);
+}
+.assistantModeName {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-1);
+}
+.assistantModeDot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+}
+.assistantModeMeta {
+  margin-top: 2px;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-text-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chatReview {
+  max-height: 42vh;
+  overflow: auto;
+  border-top: 1px solid var(--color-border-2);
+  padding: 8px 8px 12px;
+}
+
+/* Acceptance bar above the composer: only while this conversation's own stage
+   waits for the user, one line, no dashboard. */
+.stageGate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  padding: 0 2px;
+  font-size: 12px;
+  line-height: 20px;
+  min-width: 0;
+}
+.stageGateDot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(var(--warning-6));
+}
+.stageGateText {
+  font-weight: 600;
+  color: var(--color-text-1);
+  white-space: nowrap;
+}
+.stageGateHint {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-text-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.stageGateActions {
+  display: flex;
+  flex: none;
+  gap: 6px;
+  margin-left: auto;
+}
+@media (max-width: 640px) {
+  .stageGateHint {
+    display: none;
+  }
+  .stageGate {
+    flex-wrap: wrap;
+  }
+}
+
+/* Review materials start below the titlebar so their header (and close icon)
+   stays clickable; only the documents scroll. */
+.materialsBody {
+  max-height: calc(100vh - 172px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}

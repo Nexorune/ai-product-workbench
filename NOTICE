@@ -1,0 +1,9 @@
+产品经理工作台 / Product Manager Workbench
+
+This customized distribution includes existing open-source components and
+project-specific modifications. It does not claim that every component is
+independently authored, nor does it imply endorsement by external projects.
+
+Project code remains under the Apache License, Version 2.0 where specified.
+Separate third-party dependencies, bundled tools, and their licenses retain
+their own terms. See LICENSE and the relevant third-party license files.

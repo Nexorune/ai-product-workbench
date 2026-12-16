@@ -1,0 +1,17 @@
+.DS_Store
+node_modules/
+target/
+.env
+.env.*
+!.env.example
+*.log
+
+# Local development and product project state
+/runtime/
+.product-manager/
+__pycache__/
+*.pyc
+
+# Electron cache directory accidentally created with a literal env-var name
+WorkbenchUi/${env.ELECTRON_CACHE}/
+

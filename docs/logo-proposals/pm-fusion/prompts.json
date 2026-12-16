@@ -1,0 +1,21 @@
+{
+  "mode": "Built-in image_gen",
+  "user_requirement": "Fuse P and M into a single custom mark; do not merely place two typed letters side by side. Produce three proposals before implementation.",
+  "prompts": [
+    {
+      "key": "A",
+      "name": "共笔几何",
+      "prompt": "Use case: logo-brand. Create a polished square logo concept sheet for a product manager workbench. CORE REQUIREMENT: an original fused PM monogram, not the typed letters P and M beside each other. Both uppercase P and uppercase M must be meaningfully recognizable inside ONE compact geometric symbol through SHARED STROKES and precise negative space. Proposal A: architectural shared-stem PM. Let the P vertical stem also be the M left stem, integrate the P rounded-square bowl into the upper-left shoulder, and carve the two M diagonals into the same unified silhouette. Thick optically balanced black geometry, a clean readable P counter, strong M valley; crisp flat vector-like design, sophisticated and minimal, works at 24px. Avoid reading as only P, only M, B, or an arrow. Pure black mark on white canvas. Generous whitespace. Layout: small \"A\" top left, one large centered fused PM mark, exact Chinese caption \"共笔几何\" below the mark, smaller exact product name \"产品经理工作台\" below caption. These are presentation captions only, separate from the symbol. No other text, no extra PM lettering, no gradients, shadows, 3D, textures, mockup objects or watermarks. The monogram must look custom drawn, never like two adjacent font glyphs."
+    },
+    {
+      "key": "B",
+      "name": "一笔连构",
+      "prompt": "Use case: logo-brand. Create a polished square logo concept sheet for a product manager workbench. CORE REQUIREMENT: an original custom-drawn PM monogram where uppercase P and uppercase M are fused into ONE sign, not placed beside each other. Proposal B: one continuous folded ribbon. A bold continuous blue-violet ribbon forms a readable P loop, then transitions naturally through a SHARED DIAGONAL into the M central valley and right upright. No separate letter spacing or seam; both P counter and M two rising strokes must remain visible and intelligible in a compact balanced silhouette. Distinctive, refined, minimal, flat vector-like logo design, clear at 24px. Solid indigo #4F46E5 with one violet #8B5CF6 face, subtle two-tone folding allowed but no 3D or decorative shadows. White canvas, ample negative space. Layout: small \"B\" top left, large fused PM symbol in center, exact Chinese caption \"一笔连构\" below, smaller exact product name \"产品经理工作台\". No standalone typed PM, no brain, star, infinity, knot, generic arrow, extra text, mockup objects, textures or watermarks. Prioritize actual P+M letter fusion over an abstract ribbon with unrecognizable letters."
+    },
+    {
+      "key": "C",
+      "name": "负形嵌合",
+      "prompt": "Use case: logo-brand. Create a polished square logo concept sheet for a product manager workbench. CORE REQUIREMENT: a clever original fused P+M monogram, one unified symbol, never two font letters side by side. Proposal C: negative-space interlocking PM. Design a compact charcoal rounded-square geometric silhouette whose upper curved counter defines the P, while an angular M cutout interlocks with that same P structure and shares its main vertical/diagonal strokes. A restrained orange accent #F97316 highlights one shared connection. Both the P and the M should be discoverable immediately, not just decorative cuts. Strong simple silhouette and large clean internal gaps, appropriate for a 24px desktop sidebar icon. Flat vector-like precision, modern and professional. Pure white canvas, lots of whitespace. Layout: small \"C\" top left, large centered fused PM mark, exact Chinese caption \"负形嵌合\" below, smaller exact product name \"产品经理工作台\". No standalone typed PM, no literal tools, no generic chevron/arrow, no gradients, 3D, shadows, texture, mockup objects, extra text or watermark. The mark must feel like a single custom ligature with P and M woven together."
+    }
+  ]
+}

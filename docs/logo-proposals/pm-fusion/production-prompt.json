@@ -1,0 +1,8 @@
+{
+  "mode": "Built-in image_gen edit",
+  "selected": "B",
+  "source": "B-一笔连构.png",
+  "master": "PM-B-透明原图.png",
+  "prompt": "Edit the referenced logo proposal. Extract ONLY the central blue-violet fused PM monogram from proposal B into a clean production logo asset on a truly transparent background. Preserve the approved symbol exactly: the rounded P bowl on the left seamlessly shares a diagonal with the M-shaped valley and rounded right upright, same proportions, same stroke thickness, same overlap boundaries and indigo/violet colors. Do not redesign or add strokes. Remove all white background, the small B label, all Chinese captions, and every other element. Center the isolated mark on a square transparent canvas with about 8 percent margin on left and right. Crisp high-resolution anti-aliased edges, flat ribbon graphic with its existing subtle gradients intact. No text, no wordmark, no icon tile, no border, no shadow, no watermark, no checkerboard printed into the pixels. This output will be used as an actual desktop app brand mark.",
+  "exports": "Native macOS sips/iconutil size and format export; no change to the mark."
+}

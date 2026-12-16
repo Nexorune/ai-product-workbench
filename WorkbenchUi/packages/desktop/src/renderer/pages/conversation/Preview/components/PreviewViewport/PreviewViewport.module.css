@@ -1,0 +1,55 @@
+.viewport {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border-base);
+  background: var(--bg-base);
+  color: var(--text-secondary);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+.devices {
+  display: flex;
+  gap: 3px;
+}
+.devices :global(.arco-btn) {
+  color: var(--text-secondary);
+  border-radius: 6px;
+  font-size: 11px;
+}
+.devices :global(.arco-btn[aria-pressed='true']) {
+  background: var(--bg-2);
+  color: var(--text-primary);
+}
+.frame {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  margin-inline: auto;
+  overflow: hidden;
+}
+.enabled {
+  background: var(--bg-2);
+}
+.enabled .frame {
+  background: var(--dialog-fill-0);
+}
+.mobile {
+  width: 390px;
+  max-width: 100%;
+  border-inline: 1px solid var(--border-base);
+  box-sizing: border-box;
+}

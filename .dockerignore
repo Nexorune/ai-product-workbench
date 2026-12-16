@@ -1,0 +1,15 @@
+**/node_modules
+WorkbenchCore/target
+WorkbenchUi/out/mac-arm64
+WorkbenchUi/out/main
+WorkbenchUi/out/preload
+WorkbenchUi/out/*.dmg
+WorkbenchUi/out/*.blockmap
+WorkbenchUi/out/*.zip
+WorkbenchUi/out/*.yml
+runtime
+work
+docs
+tests
+*.log
+FILES.sha256

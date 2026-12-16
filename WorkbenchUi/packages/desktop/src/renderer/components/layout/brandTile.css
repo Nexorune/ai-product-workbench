@@ -1,0 +1,27 @@
+/**
+ * In-app brand tile.
+ *
+ * The sidebar used a flat white square with the app artwork on it, while the
+ * Dock icon made from the same file reads as a light grey rounded tile: macOS
+ * wraps icons in a mask, highlight and shadow. Same logo, two very different
+ * impressions. This paints the tile the way the system paints the icon — a
+ * soft top-to-bottom grey — so the two places agree.
+ */
+.brand-tile {
+  background: linear-gradient(180deg, #f7f7f9 0%, #e6e6ec 100%);
+  /* Keep the blend inside the tile. Without this the artwork would multiply
+     against whatever happens to sit behind the sidebar. */
+  isolation: isolate;
+}
+
+/* Inset the glyph slightly: the Dock version is masked, so the artwork never
+   reaches the edge there. At 32px the same artwork looked cramped without it. */
+.brand-tile .brand-monogram {
+  inset: 6%;
+}
+
+/* White is the identity value of multiply, so the artwork's flat white
+   background becomes the tile gradient and only the dark glyph survives. */
+.brand-tile .brand-monogram img {
+  mix-blend-mode: multiply;
+}

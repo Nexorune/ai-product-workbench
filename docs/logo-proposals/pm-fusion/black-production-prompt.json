@@ -1,0 +1,8 @@
+{
+  "method": "built-in image_gen",
+  "request": "现有PM融合标志改为纯黑，保留形状、布局及透明背景。",
+  "source": "WorkbenchUi/packages/desktop/src/renderer/assets/logos/brand/app.png",
+  "output": "PM-黑色-透明原图.png",
+  "prompt": "Edit the provided existing PM monogram logo for a production app. Change ONLY the blue/purple colored PM ribbon mark to a uniform pure solid black (#000000). Preserve the exact original PM merged silhouette, proportions, rounded ends, inner counter/open spaces, placement, and square canvas padding. No redesign, no additional text, no border, no shadows, no gradients, no texture. Keep all background and counter/open spaces fully transparent. The result is the same original PM monogram in flat black on genuine alpha transparency.",
+  "source_asset_sha256": "21b6b512c4c39585b8c69480b62a9cd4d0773f42627526432ac83179742710b8"
+}

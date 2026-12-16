@@ -1,0 +1,7 @@
+{
+  "name": "pm-workbench-runtime",
+  "private": true,
+  "dependencies": {
+    "serve-handler": "^6.1.5"
+  }
+}

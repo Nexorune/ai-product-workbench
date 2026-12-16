@@ -1,0 +1,39 @@
+[package]
+name = "workbench-file"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+workbench-api-types.workspace = true
+workbench-auth.workspace = true
+workbench-common.workspace = true
+workbench-project.workspace = true
+workbench-realtime.workspace = true
+async-trait.workspace = true
+axum.workspace = true
+tokio.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+walkdir.workspace = true
+ignore.workspace = true
+notify.workspace = true
+zip.workspace = true
+git2.workspace = true
+reqwest.workspace = true
+mime_guess.workspace = true
+base64.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+dashmap.workspace = true
+sqlx.workspace = true
+sha2.workspace = true
+chrono.workspace = true
+dirs.workspace = true
+
+[dev-dependencies]
+workbench-runtime.workspace = true
+tempfile = "3"
+base64.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }

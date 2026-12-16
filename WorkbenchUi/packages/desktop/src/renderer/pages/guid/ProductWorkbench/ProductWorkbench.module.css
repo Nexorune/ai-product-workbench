@@ -1,0 +1,369 @@
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+  color: var(--text-primary);
+  background: var(--bg-base);
+}
+.withProject {
+  grid-template-columns: minmax(0, 1fr) 280px;
+}
+.main {
+  min-width: 0;
+  overflow-y: auto;
+}
+.topbar {
+  height: 48px;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.breadcrumb {
+  font-size: 12px;
+  color: var(--color-text-3);
+}
+.topbar :global(.arco-btn) {
+  max-width: 65%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-secondary);
+  border-radius: 6px;
+}
+.canvas {
+  width: 100%;
+  max-width: 760px;
+  margin: auto;
+  padding: clamp(72px, 15vh, 160px) 32px 48px;
+  box-sizing: border-box;
+}
+.hero {
+  text-align: center;
+}
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: 36px;
+  line-height: 1.4;
+  font-family: Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
+  font-weight: 500;
+  letter-spacing: -1px;
+}
+.hero p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+.composer {
+  margin-top: 32px;
+}
+.composer > div:first-child {
+  margin: 0 0 12px;
+}
+.composer > div:first-child > div {
+  justify-content: flex-start;
+}
+.composer > div:first-child > div > div {
+  background: var(--bg-1) !important;
+  border-radius: 8px;
+  padding: 3px;
+}
+.composer :global([data-testid^='preset-pill-']),
+.composer :global([data-testid='assistant-more-btn']) {
+  border-radius: 6px !important;
+  padding: 6px 10px !important;
+  font-size: 12px !important;
+}
+.composer :global([data-assistant-selected='true']) {
+  box-shadow: none;
+}
+.composer :global(.guid-input-card-shell) {
+  background: var(--dialog-fill-0);
+  border-radius: 16px;
+  width: 100% !important;
+  margin-inline: 0 !important;
+}
+.composer :global(.guid-input-card-shell > div:first-child) {
+  border: 1px solid var(--border-base) !important;
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--text-primary) 4%, transparent) !important;
+  border-radius: 16px;
+  padding: 16px;
+}
+.composer :global(.guid-input-card-shell:focus-within > div:first-child) {
+  border-color: var(--text-secondary) !important;
+}
+.composer :global(textarea) {
+  min-height: 104px !important;
+  line-height: 1.8;
+}
+.composer :global(.arco-collapse) {
+  margin-top: 8px;
+  background: transparent;
+  font-size: 12px;
+}
+.composer :global(.arco-collapse-item-header) {
+  padding: 6px 8px;
+  font-size: 12px;
+}
+.modelNotice {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.modelNotice :global(.arco-btn) {
+  display: inline-flex;
+  gap: 5px;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+.starterHeading {
+  text-align: center;
+  font-size: 11px;
+  color: var(--color-text-3);
+  margin: 28px 0 12px;
+}
+.starters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.starter:global(.arco-btn) {
+  height: 36px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border-base);
+  border-radius: 999px;
+  background: var(--dialog-fill-0);
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.starter > :last-child {
+  display: none;
+}
+.starter:global(.arco-btn):hover,
+.starter:global(.arco-btn):focus-visible {
+  border-color: var(--text-secondary);
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+.statusDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  display: inline-block;
+  flex-shrink: 0;
+}
+.deliverables {
+  border-left: 1px solid var(--border-base);
+  background: var(--bg-1);
+  display: flex;
+  flex-direction: column;
+  padding: 25px 18px 16px;
+  min-width: 0;
+  min-height: 0;
+}
+.panelHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.panelEyebrow {
+  font-size: 10px;
+  color: var(--color-text-3);
+  letter-spacing: 1px;
+}
+.panelHeading h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 7px 0 0;
+}
+.panelIntro {
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin: 14px 0 20px;
+}
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-2);
+  border-radius: 8px;
+}
+.tabs :global(.arco-btn) {
+  flex: 1;
+  border-radius: 5px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.tabs .activeTab:global(.arco-btn) {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--aou-8) 8%, transparent);
+}
+.filesArea {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+}
+.filesArea > :global(.arco-spin-children) {
+  height: 100%;
+}
+.empty {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  min-height: 320px;
+  height: 100%;
+  padding: 24px 8px;
+  box-sizing: border-box;
+  color: var(--aou-5);
+}
+.empty h3 {
+  margin: 22px 0 9px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+}
+.empty p {
+  font-size: 11px;
+  line-height: 1.9;
+  color: var(--text-secondary);
+  margin: 0 0 20px;
+  max-width: 215px;
+}
+.empty :global(.arco-btn) {
+  border-radius: 8px;
+  font-size: 11px;
+  background: var(--bg-base);
+  border: 1px solid var(--border-base);
+  color: var(--text-secondary);
+}
+.emptyArtwork {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100px;
+  height: 86px;
+  border: 1px solid var(--border-base);
+  border-radius: 16px;
+
+  background: var(--bg-base);
+}
+.emptyArtwork > :last-child {
+}
+.fileList {
+  padding-top: 14px;
+}
+.file:global(.arco-btn) {
+  width: 100%;
+  height: auto;
+  display: flex;
+  gap: 8px;
+  padding: 12px 8px;
+  text-align: start;
+  border-radius: 8px;
+  color: var(--text-secondary);
+}
+.file > :global(.i-icon) {
+  flex: 0 0 auto;
+}
+.file > span:not(:global(.i-icon)) {
+  min-width: 0;
+  flex: 1;
+}
+.file strong,
+.file small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.file strong {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+.file small {
+  font-size: 10px;
+  margin-top: 4px;
+  color: var(--color-text-3);
+}
+.panelFooter {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-base);
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--color-text-3);
+}
+.panelFooter .statusDot {
+  margin-top: 5px;
+}
+.previewBody {
+  height: 72vh;
+  min-height: 300px;
+}
+@media (max-width: 1100px) {
+  .withProject {
+    grid-template-columns: minmax(0, 1fr) 240px;
+  }
+  .canvas {
+    padding-inline: 24px;
+  }
+}
+@media (max-width: 900px) {
+  .withProject {
+    display: block;
+    overflow-y: auto;
+  }
+  .withProject .main {
+    overflow: visible;
+  }
+  .deliverables {
+    min-height: 340px;
+    border-left: none;
+    border-top: 1px solid var(--border-base);
+  }
+  .empty {
+    min-height: 210px;
+  }
+}
+@media (max-width: 520px) {
+  .canvas {
+    padding: 72px 20px 28px;
+  }
+  .topbar {
+    padding-inline: 20px;
+  }
+  .hero {
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: 29px;
+  }
+  .composer :global(.guid-input-card-shell > div:first-child) {
+    padding: 12px;
+  }
+  .starter:global(.arco-btn) {
+    white-space: normal;
+    height: auto;
+    min-height: 36px;
+  }
+}

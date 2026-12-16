@@ -1,0 +1,18 @@
+{
+  "mode": "Built-in image_gen",
+  "purpose": "Logo concept proposals only; waiting for user selection",
+  "prompts": [
+    {
+      "key": "A",
+      "prompt": "Use case: logo-brand. Create one polished square logo proposal presentation for a Chinese desktop app called 产品经理工作台 (AI product manager workbench). The app unites research/deconstruction, product planning, and development. Proposal A: black and white minimalist geometry. Design an original, optically balanced bold geometric letter P mark constructed from exactly three clean interlocking solid modules, with a clever white negative-space forward path. Strong silhouette, flat vector-like edges, easily legible at 24px, professional and distinctive. Pure black and white palette, white canvas. Layout: small letter \"A\" in top left; one large centered mark; under it the exact Chinese wordmark \"产品经理工作台\" in restrained modern sans-serif, then the small label \"黑白几何\". Plenty of whitespace, mark is the hero. No UI screenshot, no mockup objects, no 3D, no shadows, no texture, no extra text, no watermark. Original design, no existing company symbols."
+    },
+    {
+      "key": "B",
+      "prompt": "Use case: logo-brand. Create one polished square logo proposal presentation for a Chinese desktop app called 产品经理工作台 (AI product manager workbench). The app connects product research, planning and development. Proposal B: indigo and violet intelligent workflow. Design an original continuous angular ribbon that folds through three stages into a compact abstract forward-moving P/arrow silhouette. Elegant open negative space, confident simple silhouette legible at 24px; no tiny nodes, no brain or sparkles, no knot or infinity symbol. Use two harmonious solid tones, indigo #4F46E5 and violet #8B5CF6, on pure white canvas. Flat vector-like rendering. Layout: small letter \"B\" in top left; one large centered mark; under it the exact Chinese wordmark \"产品经理工作台\" in restrained modern sans-serif, then the small label \"蓝紫协作\". Plenty of whitespace, mark is the hero. No UI screenshot, no mockup objects, no 3D, no shadows, no texture, no extra text, no watermark. Original design, no existing company symbols."
+    },
+    {
+      "key": "C",
+      "prompt": "Use case: logo-brand. Create one polished square logo proposal presentation for a Chinese desktop app called 产品经理工作台 (AI product manager workbench). The app turns reference research into product plans and working products. Proposal C: warm orange and charcoal modular construction. Design an original compact symbol of three bold staggered modules assembling into a purposeful right-facing stepped chevron, with a strong architectural/workbench feeling and smart negative space. Express taking apart and building up, avoid literal hammer or wrench. Bold simple flat silhouette legible at 24px. Burnt orange #F97316 and charcoal #202124 on pure white canvas, no gradients. Layout: small letter \"C\" in top left; one large centered mark; under it the exact Chinese wordmark \"产品经理工作台\" in restrained modern sans-serif, then the small label \"橙黑构建\". Plenty of whitespace, mark is the hero. No UI screenshot, no mockup objects, no 3D, no shadows, no texture, no extra text, no watermark. Original design, no existing company symbols."
+    }
+  ]
+}
